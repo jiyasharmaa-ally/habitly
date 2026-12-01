@@ -1,0 +1,141 @@
+:root {
+    --navy: #0B1F3A;
+    --teal: #14B8A6;
+    --background: #F8FAFC;
+    --white: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--navy);
+}
+
+header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    margin: 0;
+}
+
+main {
+    width: 84%;
+    margin: 35px auto;
+}
+
+h2 {
+    margin-bottom: 16px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.stat,
+.habit-card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.stat h3 {
+    margin-top: 0;
+    font-size: 16px;
+}
+
+.stat p {
+    margin-bottom: 0;
+    color: var(--teal);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.habits {
+    margin-top: 35px;
+}
+
+.habit-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.habit-card h3 {
+    margin-top: 0;
+}
+
+.habit-card p {
+    color: #64748B;
+}
+
+button {
+    background: var(--teal);
+    color: var(--navy);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0F9488;
+    color: var(--white);
+}
+
+.habit-card:hover,
+.stat:hover {
+    transform: translateY(-3px);
+}
+
+footer {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    padding: 18px;
+    margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+    main {
+        width: 90%;
+    }
+
+    .habit-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 16px 5%;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .stats,
+    .habit-list {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        width: 90%;
+    }
+}
