@@ -47,15 +47,14 @@ header h1 {
     fill: var(--teal);
 }
 
-header p {
-    color: #CBD5E1;
-    margin-top: 5px;
-    font-size: 14px;
-}
-
+header p,
 #current-date {
     color: #CBD5E1;
     font-size: 14px;
+}
+
+header p {
+    margin-top: 5px;
 }
 
 /* Main */
@@ -66,7 +65,7 @@ main {
     margin: 35px auto;
 }
 
-/* Summary Section */
+/* Summary */
 
 .summary {
     display: grid;
@@ -75,11 +74,17 @@ main {
     margin-bottom: 28px;
 }
 
-.stat {
+.stat,
+.add-habit,
+.habit-card,
+.empty-state {
     background: var(--white);
-    padding: 22px;
     border-radius: 12px;
     box-shadow: var(--shadow);
+}
+
+.stat {
+    padding: 22px;
 }
 
 .stat h3 {
@@ -92,6 +97,12 @@ main {
     margin-bottom: 14px;
 }
 
+.stat p {
+    color: var(--navy);
+    font-size: 27px;
+    font-weight: 700;
+}
+
 .section-icon {
     width: 20px;
     height: 20px;
@@ -102,13 +113,7 @@ main {
     stroke-linejoin: round;
 }
 
-.stat p {
-    color: var(--navy);
-    font-size: 27px;
-    font-weight: 700;
-}
-
-/* Quote Section */
+/* Daily Quote */
 
 .quote {
     background: #E6FFFB;
@@ -128,9 +133,8 @@ main {
 }
 
 .quote p {
-    color: var(--text);
-    line-height: 1.6;
     font-size: 14px;
+    line-height: 1.6;
 }
 
 #quote-author {
@@ -139,14 +143,11 @@ main {
     font-style: italic;
 }
 
-/* Add Habit Section */
+/* Add Habit */
 
 .add-habit {
-    background: var(--white);
-    padding: 22px;
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    margin-bottom: 28px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
 }
 
 .add-habit h2,
@@ -158,17 +159,21 @@ main {
 
 .input-group {
     display: flex;
+    align-items: center;
     gap: 12px;
+    max-width: 650px;
 }
 
 #habit-input {
     flex: 1;
     min-width: 0;
-    padding: 13px 15px;
+    height: 50px;
+    padding: 0 16px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 10px;
     outline: none;
-    font-size: 14px;
+    background: var(--background);
+    font-size: 15px;
 }
 
 #habit-input:focus {
@@ -177,19 +182,21 @@ main {
 }
 
 #add-button {
+    height: 50px;
+    padding: 0 22px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 12px 20px;
     background: var(--teal);
     color: var(--white);
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     transition: 0.2s;
+    white-space: nowrap;
 }
 
 #add-button:hover {
@@ -212,21 +219,25 @@ main {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 18px;
+    margin-top: 20px;
 }
 
 .emoji-picker button {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: var(--background);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 10px;
+    font-size: 22px;
     cursor: pointer;
-    font-size: 21px;
     transition: 0.2s;
 }
 
 .emoji-picker button:hover {
+    background: #CCFBF1;
     border-color: var(--teal);
     transform: translateY(-2px);
 }
@@ -242,7 +253,7 @@ main {
     margin-top: 12px;
 }
 
-/* Habits Section */
+/* Habits */
 
 .habits-section {
     margin-bottom: 35px;
@@ -254,13 +265,8 @@ main {
     gap: 16px;
 }
 
-/* Habit Card */
-
 .habit-card {
-    background: var(--white);
     padding: 20px;
-    border-radius: 12px;
-    box-shadow: var(--shadow);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -306,12 +312,13 @@ main {
 .complete-button,
 .delete-button {
     border: none;
-    border-radius: 7px;
-    padding: 9px 12px;
+    border-radius: 8px;
+    padding: 10px 13px;
     cursor: pointer;
     font-size: 13px;
     font-weight: 600;
     transition: 0.2s;
+    white-space: nowrap;
 }
 
 .complete-button {
@@ -341,12 +348,9 @@ main {
 
 .empty-state {
     grid-column: 1 / -1;
-    background: var(--white);
     padding: 35px 20px;
-    border-radius: 12px;
     text-align: center;
     color: var(--muted);
-    box-shadow: var(--shadow);
 }
 
 /* Footer */
@@ -359,7 +363,7 @@ footer {
     font-size: 13px;
 }
 
-/* Responsive Design */
+/* Responsive */
 
 @media (max-width: 768px) {
     header {
@@ -407,14 +411,16 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .stat {
-        padding: 18px;
+    .add-habit {
+        padding: 22px 18px;
     }
 
     .input-group {
         flex-direction: column;
+        align-items: stretch;
     }
 
+    #habit-input,
     #add-button {
         width: 100%;
     }
