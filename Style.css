@@ -53,10 +53,6 @@ header p,
     font-size: 14px;
 }
 
-header p {
-    margin-top: 5px;
-}
-
 /* Main */
 
 main {
@@ -68,10 +64,21 @@ main {
 /* Summary */
 
 .summary {
+    margin-bottom: 28px;
+}
+
+.summary > h2,
+.habits > h2,
+.add-habit h2 {
+    color: var(--navy);
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    margin-bottom: 28px;
 }
 
 .stat,
@@ -92,9 +99,9 @@ main {
     align-items: center;
     gap: 9px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 17px;
     font-weight: 500;
-    margin-bottom: 14px;
+    margin-bottom: 25px;
 }
 
 .stat p {
@@ -104,8 +111,8 @@ main {
 }
 
 .section-icon {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
     fill: none;
     stroke: var(--teal);
     stroke-width: 2;
@@ -121,6 +128,7 @@ main {
     padding: 20px 24px;
     border-radius: 10px;
     margin-bottom: 28px;
+    overflow-wrap: anywhere;
 }
 
 .quote h2 {
@@ -150,14 +158,7 @@ main {
     margin-bottom: 32px;
 }
 
-.add-habit h2,
-.habits-section h2 {
-    color: var(--navy);
-    font-size: 20px;
-    margin-bottom: 18px;
-}
-
-.input-group {
+.add-form {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -204,25 +205,31 @@ main {
 }
 
 .button-icon {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
     stroke-linecap: round;
-    stroke-linejoin: round;
 }
 
 /* Emoji Picker */
 
-.emoji-picker {
+.choose-emoji {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 22px;
+    margin-bottom: 12px;
+}
+
+.emoji-list {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 20px;
 }
 
-.emoji-picker button {
+.emoji-option {
     width: 44px;
     height: 44px;
     display: flex;
@@ -236,18 +243,18 @@ main {
     transition: 0.2s;
 }
 
-.emoji-picker button:hover {
+.emoji-option:hover {
     background: #CCFBF1;
     border-color: var(--teal);
     transform: translateY(-2px);
 }
 
-.emoji-picker button.selected {
+.emoji-option.selected {
     background: #CCFBF1;
     border: 2px solid var(--teal);
 }
 
-#form-message {
+.message {
     color: #DC2626;
     font-size: 13px;
     margin-top: 12px;
@@ -255,11 +262,11 @@ main {
 
 /* Habits */
 
-.habits-section {
+.habits {
     margin-bottom: 35px;
 }
 
-#habit-list {
+.habit-list {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
@@ -374,19 +381,12 @@ footer {
         width: 90%;
     }
 
-    .summary {
+    .stats {
+        grid-template-columns: 1fr;
         gap: 12px;
     }
 
-    .stat {
-        padding: 16px;
-    }
-
-    .stat p {
-        font-size: 23px;
-    }
-
-    #habit-list {
+    .habit-list {
         grid-template-columns: 1fr;
     }
 }
@@ -407,15 +407,11 @@ footer {
         margin: 25px auto;
     }
 
-    .summary {
-        grid-template-columns: 1fr;
-    }
-
     .add-habit {
         padding: 22px 18px;
     }
 
-    .input-group {
+    .add-form {
         flex-direction: column;
         align-items: stretch;
     }
