@@ -2,6 +2,7 @@
 :root {
     --navy: #0B1F3A;
     --teal: #14B8A6;
+    --teal-dark: #0D9488;
     --background: #F8FAFC;
     --white: #FFFFFF;
     --text: #334155;
@@ -47,7 +48,6 @@ header h1 {
     fill: var(--teal);
 }
 
-header p,
 #current-date {
     color: #CBD5E1;
     font-size: 14px;
@@ -61,37 +61,39 @@ main {
     margin: 35px auto;
 }
 
-/* Summary */
-
-.summary {
-    margin-bottom: 28px;
-}
+/* Common Headings */
 
 .summary > h2,
-.habits > h2,
-.add-habit h2 {
+.section-heading h2,
+.add-habit h2,
+.habits-heading h2 {
     color: var(--navy);
     font-size: 22px;
     margin-bottom: 18px;
 }
 
+/* Summary Section */
+
+.summary {
+    margin-bottom: 30px;
+}
+
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.stat,
-.add-habit,
-.habit-card,
-.empty-state {
-    background: var(--white);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
+    gap: 18px;
 }
 
 .stat {
+    background: var(--white);
     padding: 22px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+}
+
+.stat:hover {
+    transform: translateY(-3px);
 }
 
 .stat h3 {
@@ -99,20 +101,20 @@ main {
     align-items: center;
     gap: 9px;
     color: var(--muted);
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 500;
-    margin-bottom: 25px;
+    margin-bottom: 18px;
 }
 
 .stat p {
     color: var(--navy);
-    font-size: 27px;
+    font-size: 28px;
     font-weight: 700;
 }
 
 .section-icon {
-    width: 24px;
-    height: 24px;
+    width: 23px;
+    height: 23px;
     fill: none;
     stroke: var(--teal);
     stroke-width: 2;
@@ -120,14 +122,93 @@ main {
     stroke-linejoin: round;
 }
 
-/* Daily Quote */
+/* Weekly Progress */
+
+.weekly-section {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.chart-container {
+    margin-top: 25px;
+    padding: 10px 5px 0;
+}
+
+.weekly-chart {
+    min-height: 220px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Chart bars: JS should generate these classes */
+
+.chart-day {
+    flex: 1;
+    max-width: 75px;
+    height: 210px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.chart-bar-wrapper {
+    height: 170px;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.chart-bar {
+    width: 55%;
+    min-height: 4px;
+    background: var(--teal);
+    border-radius: 7px 7px 0 0;
+    transition: height 0.3s ease, background 0.2s;
+}
+
+.chart-bar:hover {
+    background: var(--teal-dark);
+}
+
+.chart-day p,
+.chart-label {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.chart-value {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Daily Motivation */
 
 .quote {
     background: #E6FFFB;
     border-left: 4px solid var(--teal);
     padding: 20px 24px;
     border-radius: 10px;
-    margin-bottom: 28px;
+    margin-bottom: 30px;
     overflow-wrap: anywhere;
 }
 
@@ -154,7 +235,10 @@ main {
 /* Add Habit */
 
 .add-habit {
+    background: var(--white);
     padding: 28px 32px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
     margin-bottom: 32px;
 }
 
@@ -201,7 +285,7 @@ main {
 }
 
 #add-button:hover {
-    background: #0D9488;
+    background: var(--teal-dark);
 }
 
 .button-icon {
@@ -212,8 +296,6 @@ main {
     stroke-width: 2;
     stroke-linecap: round;
 }
-
-/* Emoji Picker */
 
 .choose-emoji {
     font-size: 14px;
@@ -260,11 +342,63 @@ main {
     margin-top: 12px;
 }
 
-/* Habits */
+/* Habits Section */
 
 .habits {
     margin-bottom: 35px;
 }
+
+.habits-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.habits-heading h2 {
+    margin-bottom: 5px;
+}
+
+.habits-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Habit Filters */
+
+.habit-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-button {
+    padding: 9px 15px;
+    background: var(--white);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-button:hover {
+    border-color: var(--teal);
+    color: var(--teal-dark);
+}
+
+.filter-button.active {
+    background: var(--teal);
+    color: var(--white);
+    border-color: var(--teal);
+}
+
+/* Habit List */
 
 .habit-list {
     display: grid;
@@ -272,13 +406,18 @@ main {
     gap: 16px;
 }
 
+/* Habit Cards */
+
 .habit-card {
+    background: var(--white);
     padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    transition: 0.2s;
+    transition: transform 0.2s;
 }
 
 .habit-card:hover {
@@ -308,7 +447,19 @@ main {
     font-size: 13px;
 }
 
-/* Habit Buttons */
+/* Streak Indicator */
+
+.habit-streak {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+    color: #EA580C;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Habit Actions */
 
 .habit-actions {
     display: flex;
@@ -334,7 +485,7 @@ main {
 }
 
 .complete-button:hover {
-    background: #0D9488;
+    background: var(--teal-dark);
 }
 
 .habit-card.completed .complete-button {
@@ -355,7 +506,10 @@ main {
 
 .empty-state {
     grid-column: 1 / -1;
+    background: var(--white);
     padding: 35px 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
     text-align: center;
     color: var(--muted);
 }
@@ -370,7 +524,7 @@ footer {
     font-size: 13px;
 }
 
-/* Responsive */
+/* Responsive Design */
 
 @media (max-width: 768px) {
     header {
@@ -382,12 +536,25 @@ footer {
     }
 
     .stats {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
         gap: 12px;
     }
 
     .habit-list {
         grid-template-columns: 1fr;
+    }
+
+    .habits-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .weekly-chart {
+        gap: 8px;
+    }
+
+    .chart-bar {
+        width: 65%;
     }
 }
 
@@ -407,6 +574,35 @@ footer {
         margin: 25px auto;
     }
 
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat {
+        padding: 18px;
+    }
+
+    .weekly-section {
+        padding: 20px 14px;
+    }
+
+    .weekly-chart {
+        gap: 5px;
+    }
+
+    .chart-day {
+        height: 190px;
+    }
+
+    .chart-bar-wrapper {
+        height: 145px;
+    }
+
+    .chart-label,
+    .chart-day p {
+        font-size: 10px;
+    }
+
     .add-habit {
         padding: 22px 18px;
     }
@@ -419,6 +615,15 @@ footer {
     #habit-input,
     #add-button {
         width: 100%;
+    }
+
+    .habit-filters {
+        width: 100%;
+    }
+
+    .filter-button {
+        flex: 1;
+        padding: 9px 7px;
     }
 
     .habit-card {
