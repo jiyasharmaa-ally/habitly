@@ -2,7 +2,9 @@
 
 Habitly is a simple and interactive habit tracker that helps you build consistency, track your daily progress, and develop better habits one day at a time.
 
+## 📸 Screenshot
 
+![Habitly Screenshot](Habitly.png)
 
 ## 🌐 Live Demo
 
