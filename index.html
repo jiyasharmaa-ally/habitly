@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,7 +7,23 @@
 
     <title>Habitly | Build Better Habits</title>
 
-    <link rel="stylesheet" href="Style.css">
+    <!-- Apply saved or system theme before first paint to prevent flash -->
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("habitly-theme");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                var theme = savedTheme === "dark" || savedTheme === "light"
+                    ? savedTheme
+                    : (prefersDark ? "dark" : "light");
+                document.documentElement.dataset.theme = theme;
+            } catch (e) {
+                document.documentElement.dataset.theme = "light";
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
@@ -16,145 +31,128 @@
 
     <!-- Header -->
     <header>
-        <h1>
-            <svg class="header-icon" viewBox="0 0 24 24">
-                <path d="M12 2.8 14.7 9l6.5.6-4.9 4.3 1.5 6.3L12 16.8l-5.8 3.4 1.5-6.3-4.9-4.3L9.3 9 12 2.8Z"/>
+        <div class="header-brand">
+            <h1>
+                <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.8 14.7 9l6.5.6-4.9 4.3 1.5 6.3L12 16.8l-5.8 3.4 1.5-6.3-4.9-4.3L9.3 9 12 2.8Z" />
+                </svg>
+                Habitly
+            </h1>
+            <p id="current-date"></p>
+        </div>
+
+        <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+        >
+            <svg class="theme-icon sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.5" />
+                <path d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12H5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
             </svg>
-            Habitly
-        </h1>
-
-        <p id="current-date"></p>
+            <svg class="theme-icon moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z" />
+            </svg>
+            <span id="theme-label">Dark</span>
+        </button>
     </header>
-
 
     <main>
 
         <!-- Summary Section -->
-        <section class="summary">
-
-            <h2>Your progress</h2>
+        <section class="summary" aria-labelledby="summary-heading">
+            <h2 id="summary-heading">Your progress</h2>
 
             <div class="stats">
-
-                <!-- Done Today -->
                 <div class="stat">
                     <h3>
-                        <svg class="section-icon" viewBox="0 0 24 24">
-                            <path d="m5 12 4 4L19 6"/>
-                            <path d="M21 12a9 9 0 1 1-5.3-8.2"/>
+                        <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m5 12 4 4L19 6" />
+                            <path d="M21 12a9 9 0 1 1-5.3-8.2" />
                         </svg>
                         Done today
                     </h3>
-
                     <p id="done-count">0</p>
                 </div>
 
-
-                <!-- Total Habits -->
                 <div class="stat">
                     <h3>
-                        <svg class="section-icon" viewBox="0 0 24 24">
-                            <path d="M8 21h8M12 17v4M7 4h10l2 4-7 5L5 8l2-4Z"/>
-                            <path d="M5 8v4a7 7 0 0 0 14 0V8"/>
+                        <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M8 21h8M12 17v4M7 4h10l2 4-7 5L5 8l2-4Z" />
+                            <path d="M5 8v4a7 7 0 0 0 14 0V8" />
                         </svg>
                         Total habits
                     </h3>
-
                     <p id="total-count">0</p>
                 </div>
 
-
-                <!-- Left Today -->
                 <div class="stat">
                     <h3>
-                        <svg class="section-icon" viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="9"/>
-                            <path d="M12 7v5l3 2"/>
+                        <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 2" />
                         </svg>
                         Left today
                     </h3>
-
                     <p id="left-count">0</p>
                 </div>
 
-
-                <!-- Best Streak -->
                 <div class="stat">
                     <h3>
-                        <svg class="section-icon" viewBox="0 0 24 24">
-                            <path d="M12 22c4.4 0 7-3.1 7-7 0-2.5-1.2-4.5-3.5-6.5.2 2-1 3-2 3.5C13.5 8 11 4 8 2c.5 4-1 6-2.5 8C4 12 3 13.5 3 16c0 3.5 3 6 9 6Z"/>
+                        <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 22c4.4 0 7-3.1 7-7 0-2.5-1.2-4.5-3.5-6.5.2 2-1 3-2 3.5C13.5 8 11 4 8 2c.5 4-1 6-2.5 8C4 12 3 13.5 3 16c0 3.5 3 6 9 6Z" />
                         </svg>
                         Best streak
                     </h3>
-
                     <p id="best-streak">0 days</p>
                 </div>
 
-
-                <!-- This Week -->
                 <div class="stat">
                     <h3>
-                        <svg class="section-icon" viewBox="0 0 24 24">
-                            <path d="M3 3v18h18"/>
-                            <path d="m7 14 4-4 4 4 6-7"/>
+                        <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 3v18h18" />
+                            <path d="m7 14 4-4 4 4 6-7" />
                         </svg>
                         This week
                     </h3>
-
                     <p id="week-percentage">0%</p>
                 </div>
-
             </div>
-
         </section>
 
-
         <!-- Weekly Progress Chart -->
-        <section class="weekly-section">
-
+        <section class="weekly-section" aria-labelledby="weekly-heading">
             <div class="section-heading">
-                <h2>Weekly progress</h2>
+                <h2 id="weekly-heading">Weekly progress</h2>
                 <p>Your habit completion over the last 7 days</p>
             </div>
 
             <div class="chart-container">
-
-                <div class="weekly-chart" id="weekly-chart">
-
-                    <!-- Weekly bars will be generated using JavaScript -->
-
-                </div>
-
+                <div class="weekly-chart" id="weekly-chart" role="img" aria-label="Weekly habit completion chart"></div>
             </div>
-
         </section>
 
-
         <!-- Daily Motivation -->
-        <section class="quote">
-
-            <h2>
-                <svg class="section-icon" viewBox="0 0 24 24">
-                    <path d="M10 11H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5v7Zm11 0h-5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5v7ZM10 11c0 5-2 8-6 9m17-9c0 5-2 8-6 9"/>
+        <section class="quote" aria-labelledby="quote-heading">
+            <h2 id="quote-heading">
+                <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10 11H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5v7Zm11 0h-5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5v7ZM10 11c0 5-2 8-6 9m17-9c0 5-2 8-6 9" />
                 </svg>
-
                 Daily motivation
             </h2>
 
             <p id="quote-text">Loading...</p>
-
             <p id="quote-author"></p>
-
         </section>
 
-
         <!-- Add New Habit -->
-        <section class="add-habit">
-
-            <h2>Add a new habit</h2>
+        <section class="add-habit" aria-labelledby="add-habit-heading">
+            <h2 id="add-habit-heading">Add a new habit</h2>
 
             <div class="add-form">
-
+                <label for="habit-input" class="visually-hidden">Habit name</label>
                 <input
                     type="text"
                     id="habit-input"
@@ -162,109 +160,52 @@
                     maxlength="50"
                 >
 
-                <button id="add-button" type="button">
-
-                    <svg class="button-icon" viewBox="0 0 24 24">
-                        <path d="M12 5v14M5 12h14"/>
+                <button id="add-button" type="button" aria-label="Add new habit">
+                    <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
                     </svg>
-
                     Add habit
-
                 </button>
-
             </div>
 
+            <p class="choose-emoji" id="emoji-label">Choose an emoji for your habit:</p>
 
-            <p class="choose-emoji">
-                Choose an emoji for your habit:
-            </p>
-
-
-            <div class="emoji-list" id="emoji-list">
-
-                <button class="emoji-option selected" type="button" data-emoji="⭐">⭐</button>
-
-                <button class="emoji-option" type="button" data-emoji="📚">📚</button>
-
-                <button class="emoji-option" type="button" data-emoji="💧">💧</button>
-
-                <button class="emoji-option" type="button" data-emoji="🏃">🏃</button>
-
-                <button class="emoji-option" type="button" data-emoji="🧘">🧘</button>
-
-                <button class="emoji-option" type="button" data-emoji="✍️">✍️</button>
-
-                <button class="emoji-option" type="button" data-emoji="🎯">🎯</button>
-
+            <div class="emoji-list" id="emoji-list" role="group" aria-labelledby="emoji-label">
+                <button class="emoji-option selected" type="button" data-emoji="⭐" aria-label="Select star emoji" aria-pressed="true">⭐</button>
+                <button class="emoji-option" type="button" data-emoji="📚" aria-label="Select books emoji" aria-pressed="false">📚</button>
+                <button class="emoji-option" type="button" data-emoji="💧" aria-label="Select water drop emoji" aria-pressed="false">💧</button>
+                <button class="emoji-option" type="button" data-emoji="🏃" aria-label="Select runner emoji" aria-pressed="false">🏃</button>
+                <button class="emoji-option" type="button" data-emoji="🧘" aria-label="Select meditation emoji" aria-pressed="false">🧘</button>
+                <button class="emoji-option" type="button" data-emoji="✍️" aria-label="Select writing hand emoji" aria-pressed="false">✍️</button>
+                <button class="emoji-option" type="button" data-emoji="🎯" aria-label="Select target emoji" aria-pressed="false">🎯</button>
             </div>
-
 
             <p id="message" class="message" aria-live="polite"></p>
-
         </section>
 
-
         <!-- My Habits -->
-        <section class="habits">
-
+        <section class="habits" aria-labelledby="habits-heading">
             <div class="habits-heading">
-
                 <div>
-                    <h2>My habits</h2>
+                    <h2 id="habits-heading">My habits</h2>
                     <p>Stay consistent, one day at a time.</p>
                 </div>
 
-
-                <!-- Habit Filters -->
-                <div class="habit-filters" id="habit-filters">
-
-                    <button
-                        class="filter-button active"
-                        type="button"
-                        data-filter="all"
-                        aria-pressed="true"
-                    >
-                        All
-                    </button>
-
-                    <button
-                        class="filter-button"
-                        type="button"
-                        data-filter="done"
-                        aria-pressed="false"
-                    >
-                        Done today
-                    </button>
-
-                    <button
-                        class="filter-button"
-                        type="button"
-                        data-filter="pending"
-                        aria-pressed="false"
-                    >
-                        Pending
-                    </button>
-
+                <div class="habit-filters" id="habit-filters" role="group" aria-label="Filter habits">
+                    <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button class="filter-button" type="button" data-filter="done" aria-pressed="false">Done today</button>
+                    <button class="filter-button" type="button" data-filter="pending" aria-pressed="false">Pending</button>
                 </div>
-
             </div>
 
-
-            <!-- Habit Cards Render Here -->
             <div class="habit-list" id="habit-list"></div>
-
         </section>
 
     </main>
 
-
     <!-- Footer -->
     <footer>
-
-        <p>
-            Built with the CodGen Frontend Internship | codgen.in
-        </p>
-
+        <p>Built with the CodGen Frontend Internship | codgen.in</p>
     </footer>
 
 </body>
