@@ -4,7 +4,7 @@ Habitly is a simple and interactive habit tracker that helps you build consisten
 
 ## 📸 Screenshot
 
-![Habitly Screenshot](Habitly.png)
+![Habitly Screenshot](habitly.PNG)
 
 ## 🌐 Live Demo
 
